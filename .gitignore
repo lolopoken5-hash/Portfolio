@@ -1,0 +1,9 @@
+# Persona 3 reference project is not part of the portfolio deployment.
+/Persona 3 web site/
+
+# Local tooling and generated deployment output.
+/node_modules/
+/dist/
+/.netlify/
+.DS_Store
+Thumbs.db

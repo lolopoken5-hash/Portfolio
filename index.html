@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janisse Masondahy | Portfolio BTS SIO SLAM</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        unity: {
+                            bg: '#12131C',
+                            card: '#1A1C29',
+                            border: '#2A2D3E',
+                            accent: '#00f2fe',
+                            accentHover: '#4facfe',
+                            orange: '#ff8c00',
+                            purple: '#9d4edd',
+                            codeBg: '#0f1017'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'JetBrains Mono', 'Consolas', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-1: #100d18;
+            --bg-2: #1a1422;
+            --panel: rgba(34, 27, 40, 0.95);
+            --panel-soft: rgba(49, 39, 58, 0.95);
+            --border: rgba(255, 255, 255, 0.12);
+            --text: #f6ebff;
+            --muted: #d9c9eb;
+            --pink: #f7a8ff;
+            --rose: #ffb3c7;
+            --blue: #9fe2ff;
+            --lavender: #c6b4ff;
+            --gold: #f8d38d;
+            --green: #aee6b2;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, rgba(198, 180, 255, 0.14), transparent 30%),
+                        linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 100%);
+            color: var(--text);
+        }
+
+        body.scroll-reveals-ready .scroll-reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 650ms ease, transform 650ms ease;
+        }
+
+        body.scroll-reveals-ready .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body.scroll-reveals-ready .scroll-reveal .grid > * {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 500ms ease, transform 500ms ease;
+        }
+
+        body.scroll-reveals-ready .scroll-reveal.is-visible .grid > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body.scroll-reveals-ready .scroll-reveal.is-visible .grid > *:nth-child(2) {
+            transition-delay: 80ms;
+        }
+
+        body.scroll-reveals-ready .scroll-reveal.is-visible .grid > *:nth-child(3) {
+            transition-delay: 160ms;
+        }
+
+        body.scroll-reveals-ready .scroll-reveal.is-visible .grid > *:nth-child(4) {
+            transition-delay: 240ms;
+        }
+
+        body.scroll-reveals-ready .scroll-reveal.is-visible .grid > *:nth-child(5) {
+            transition-delay: 320ms;
+        }
+
+        body.scroll-reveals-ready .scroll-reveal.is-visible .grid > *:nth-child(6) {
+            transition-delay: 400ms;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body.scroll-reveals-ready .scroll-reveal,
+            body.scroll-reveals-ready .scroll-reveal .grid > * {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #120f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5d4f73;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--pink);
+        }
+
+        .glow-accent {
+            box-shadow: 0 0 30px -8px rgba(247, 168, 255, 0.34);
+        }
+
+        .glow-orange {
+            box-shadow: 0 0 25px -5px rgba(248, 211, 141, 0.25);
+        }
+
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+
+        .tab-btn.active {
+            border-color: var(--pink);
+            color: var(--pink);
+            background-color: rgba(247, 168, 255, 0.08);
+        }
+
+        .arch-tab-panel.is-entering {
+            animation: archTabEnter 320ms ease both;
+        }
+
+        .proof-modal-backdrop.is-opening {
+            animation: proofModalFadeIn 220ms ease both;
+        }
+
+        .proof-modal-backdrop.is-closing {
+            animation: proofModalFadeOut 180ms ease both;
+        }
+
+        .proof-modal-content.is-opening {
+            animation: proofContentEnter 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        .proof-modal-content.is-closing {
+            animation: proofContentExit 160ms ease both;
+        }
+
+        @keyframes proofModalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes proofModalFadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        @keyframes proofContentEnter {
+            from { opacity: 0; transform: translateY(14px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes proofContentExit {
+            from { opacity: 1; transform: translateY(0) scale(1); }
+            to { opacity: 0; transform: translateY(8px) scale(0.985); }
+        }
+
+        @keyframes archTabEnter {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .arch-tab-panel.is-entering,
+            .proof-modal-backdrop.is-opening,
+            .proof-modal-backdrop.is-closing,
+            .proof-modal-content.is-opening,
+            .proof-modal-content.is-closing {
+                animation: none;
+            }
+        }
+
+        /* Global mood shift */
+        header,
+        .rounded-3xl,
+        .rounded-2xl,
+        .rounded-xl,
+        .bg-\[\#12131C\],
+        .bg-\[\#1a1c29\],
+        .bg-\[\#161824\],
+        .bg-\[\#0d0f17\] {
+            background-color: var(--panel) !important;
+            border-color: var(--border) !important;
+        }
+
+        body,
+        .text-slate-200,
+        .text-slate-300,
+        .text-slate-400,
+        .text-slate-500,
+        .text-slate-600,
+        h1, h2, h3, h4, h5, h6,
+        p, li, span, a {
+            color: var(--text) !important;
+        }
+
+        .text-slate-400,
+        .text-slate-500,
+        .text-slate-600 {
+            color: var(--muted) !important;
+        }
+
+        .bg-cyan-950,
+        .bg-cyan-500,
+        .bg-blue-600,
+        .bg-slate-800,
+        .bg-slate-900 {
+            background-color: var(--panel-soft) !important;
+        }
+
+        .text-cyan-400,
+        .text-cyan-300 {
+            color: var(--blue) !important;
+        }
+
+        .text-amber-400,
+        .text-yellow-300 {
+            color: var(--gold) !important;
+        }
+
+        .text-purple-400,
+        .text-violet-400 {
+            color: var(--lavender) !important;
+        }
+
+        .text-emerald-400,
+        .text-green-300 {
+            color: var(--green) !important;
+        }
+
+        .text-pink-300,
+        .text-pink-400 {
+            color: var(--pink) !important;
+        }
+
+        .border-slate-800,
+        .border-slate-700,
+        .border-slate-800\/80 {
+            border-color: var(--border) !important;
+        }
+
+        /* Syntax Highlight Simulation */
+        .token-keyword { color: #ffb3c7; font-weight: 600; }
+        .token-class { color: #9fe2ff; }
+        .token-string { color: #f8d38d; }
+        .token-comment { color: #a89cc9; font-style: italic; }
+        .token-function { color: #aee6b2; }
+        .token-type { color: #c6b4ff; }
+
+        .linkedin-link,
+        .linkedin-link span {
+            color: #ffffff !important;
+        }
+
+        .linkedin-link {
+            background: linear-gradient(110deg, #0a66c2 0%, #1685d8 55%, #35b8d5 100%) !important;
+            border: 1px solid rgba(147, 220, 255, 0.48);
+            box-shadow: 0 8px 24px rgba(10, 102, 194, 0.3);
+        }
+
+        .linkedin-link:hover {
+            background: linear-gradient(110deg, #0757a8 0%, #0a66c2 55%, #1685d8 100%) !important;
+            box-shadow: 0 12px 30px rgba(10, 102, 194, 0.46);
+            transform: translateY(-2px);
+        }
+
+        .linkedin-link i {
+            color: #ffffff !important;
+        }
+
+    </style>
+</head>
+<body class="bg-[#0d0f17] text-slate-200 antialiased selection:bg-cyan-500 selection:text-black">
+    <!-- TOP HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 w-full bg-[#12131C]/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                
+                <!-- Logo & Name -->
+                <a href="#accueil" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 text-slate-950 font-bold text-lg flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-code text-slate-950"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-white text-base tracking-tight group-hover:text-cyan-400 transition">Janisse Masondahy</span>
+                            <span class="text-[10px] bg-cyan-950 text-cyan-400 px-2 py-0.5 rounded-full border border-cyan-800/50 font-mono hidden sm:inline-block">BTS SIO SLAM</span>
+                        </div>
+                        <span class="text-xs text-slate-400 block">Développeur Full Stack Junior</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold text-slate-300">
+                    <a href="#accueil" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Accueil & Profil</a>
+                    <a href="#competences" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Compétences</a>
+                    <a href="#stage" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Stage (LaFabrique D'Univers)</a>
+                    <a href="#architecture" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Architecture 3D</a>
+                    <a href="#preuves" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Preuves & Code</a>
+                    <a href="#contact" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Contact</a>
+                </nav>
+
+                <!-- Action Button Contact -->
+                <div class="flex items-center gap-3">
+                    <a href="https://www.linkedin.com/in/janisse-masondahy-7461b83b6/" target="_blank" rel="noopener noreferrer" class="linkedin-link inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-slate-950 font-bold text-xs px-4 py-2 rounded-lg transition shadow-md hover:shadow-cyan-500/20 uppercase tracking-wide">
+                        <i class="fa-brands fa-linkedin text-[13px]" aria-hidden="true"></i>
+                        <span>LinkedIn</span>
+                    </a>
+
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#161824] border-b border-slate-800 px-4 pt-3 pb-5 space-y-2 text-sm font-medium">
+            <a href="#accueil" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400">Accueil & Profil</a>
+            <a href="#competences" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400">Compétences Techniques</a>
+            <a href="#stage" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400">Stage - LaFabrique D'Univers</a>
+            <a href="#architecture" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400">Projet LFU Anim Maker 3D</a>
+            <a href="#preuves" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400">Preuves & Fiches de Suivi</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400">Contact</a>
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-20">
+
+        <!-- HERO SECTION / PROFIL -->
+        <section id="accueil" class="scroll-mt-24 scroll-reveal">
+            <div class="bg-[#1a1c29] rounded-3xl p-6 sm:p-10 border border-slate-800 relative overflow-hidden glow-accent">
+                <!-- Background visual glow -->
+                <div class="absolute -top-32 -right-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    
+                    <!-- Bio Header -->
+                    <div class="lg:col-span-8 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-cyan-950/80 text-cyan-300 rounded-full text-xs font-semibold border border-cyan-800/60">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                            <span>Étudiant BTS SIO SLAM — Lycée polyvalent Carnot (Bruay-la-Buissière)</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                            Janisse Masondahy <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-amber-400">Développeur Full Stack Junior</span>
+                        </h1>
+
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                            Développeur passionné de <strong>18 ans</strong> axé sur le développement web, mobile, l'ingénierie applicative et la création de jeux vidéo / outils 3D. Très motivé par l'apprentissage continu et l'architecture logicielle propre sous Unity (C#) et environnements web.
+                        </p>
+
+                        <!-- Highlights Quick Badges -->
+                        <div class="flex flex-wrap gap-2 text-xs font-mono pt-1">
+                            <span class="bg-slate-900/80 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700/60 flex items-center gap-2">
+                                <i class="fa-solid fa-graduation-cap text-cyan-400"></i> BTS SIO Option SLAM (2025-2027)
+                            </span>
+                            <span class="bg-slate-900/80 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700/60 flex items-center gap-2">
+                                <i class="fa-solid fa-certificate text-amber-400"></i> Bac STI2D (2022-2025)
+                            </span>
+                            <span class="bg-slate-900/80 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700/60 flex items-center gap-2">
+                                <i class="fa-solid fa-earth-americas text-emerald-400"></i> Anglais B2
+                            </span>
+                        </div>
+
+                        <!-- CTA Buttons -->
+                        <div class="pt-3 flex flex-wrap gap-4 items-center">
+                            <a href="https://www.linkedin.com/in/janisse-masondahy-7461b83b6/" target="_blank" rel="noopener noreferrer" class="linkedin-link inline-flex items-center gap-2 bg-gradient-to-r from-white to-slate-200 hover:from-slate-100 hover:to-slate-300 text-slate-950 font-bold px-6 py-3 rounded-xl transition shadow-lg shadow-cyan-500/20">
+                                <i class="fa-brands fa-linkedin text-lg" aria-hidden="true"></i>
+                                <span>LinkedIn</span>
+                            </a>
+
+                            <a href="#stage" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-6 py-3 rounded-xl transition border border-slate-700">
+                                <i class="fa-solid fa-cube text-cyan-400"></i>
+                                <span>Voir le Projet de Stage 3D</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Personal Information & Qualities Card -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="bg-[#12131C] p-6 rounded-2xl border border-slate-800 space-y-4">
+                            <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                                <div class="w-12 h-12 rounded-xl bg-cyan-950 text-cyan-400 flex items-center justify-center font-bold text-xl border border-cyan-800/40">
+                                    JM
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-base">Janisse Masondahy</h3>
+                                    <p class="text-xs text-slate-400">18 ans • France</p>
+                                </div>
+                            </div>
+
+                            <!-- Qualities -->
+                            <div class="space-y-2">
+                                <span class="text-xs font-mono uppercase text-slate-400 block tracking-wider">Qualités Clés</span>
+                                <div class="space-y-1.5 text-xs">
+                                    <div class="flex items-center gap-2 text-slate-200">
+                                        <i class="fa-solid fa-check text-cyan-400"></i>
+                                        <span>Curiosité et capacité d'apprentissage rapide</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-slate-200">
+                                        <i class="fa-solid fa-check text-cyan-400"></i>
+                                        <span>Esprit de synthèse et travail en équipe</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-slate-200">
+                                        <i class="fa-solid fa-check text-cyan-400"></i>
+                                        <span>Créativité technique & résolution de bugs</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Passions -->
+                            <div class="space-y-2 pt-2 border-t border-slate-800">
+                                <span class="text-xs font-mono uppercase text-slate-400 block tracking-wider">Passions & Centres d'Intérêt</span>
+                                <div class="flex flex-wrap gap-1.5 text-[11px]">
+                                    <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700"><i class="fa-solid fa-gamepad text-cyan-400 mr-1"></i> Jeux Vidéo</span>
+                                    <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700"><i class="fa-solid fa-music text-purple-400 mr-1"></i> Composition Musique</span>
+                                    <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700"><i class="fa-solid fa-palette text-amber-400 mr-1"></i> Dessin & 3D</span>
+                                    <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700"><i class="fa-solid fa-book text-emerald-400 mr-1"></i> Scénarios</span>
+                                    <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700"><i class="fa-solid fa-utensils text-rose-400 mr-1"></i> Cuisine</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- COMPETENCES TECHNIQUES -->
+        <section id="competences" class="scroll-mt-24 space-y-6 scroll-reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-3">
+                        <i class="fa-solid fa-layer-group text-cyan-400"></i>
+                        <span>Stack & Compétences Techniques</span>
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1">Langages de programmation, moteurs de jeu et technologies web maîtrisés dans le cadre du BTS SIO SLAM.</p>
+                </div>
+                <span class="text-xs font-mono text-cyan-400 bg-cyan-950/80 px-3 py-1.5 rounded-lg border border-cyan-800/50 self-start md:self-auto">
+                    Option SLAM - Solutions Logicielles
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Card 1: C# & Unity Engine -->
+                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-purple-950/80 text-purple-400 flex items-center justify-center text-2xl border border-purple-800/50 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-unity"></i>
+                        </div>
+                        <span class="text-xs font-mono text-purple-400 bg-purple-950/50 px-2.5 py-1 rounded-md border border-purple-800/40">Niveau Avancé</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-cyan-400 transition">C# & Unity Engine</h3>
+                        <p class="text-xs text-slate-400 mt-1">Développement orienté objet, architecture ScriptableObjects, UI Toolkit (UXML/USS), RenderTextures et gestion de timelines 3D.</p>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-purple-500 to-cyan-400 h-full rounded-full" style="width: 90%;"></div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Web Full Stack -->
+                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-950/80 text-cyan-400 flex items-center justify-center text-2xl border border-cyan-800/50 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-html5"></i>
+                        </div>
+                        <span class="text-xs font-mono text-cyan-400 bg-cyan-950/50 px-2.5 py-1 rounded-md border border-cyan-800/40">Web Development</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-cyan-400 transition">HTML5 / CSS3 / JavaScript / PHP</h3>
+                        <p class="text-xs text-slate-400 mt-1">Conception de sites responsive, manipulation du DOM, requêtes asynchrones, backend PHP et intégration CSS modernisée (Tailwind/USS).</p>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-cyan-500 to-blue-500 h-full rounded-full" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Programmation Polyvalente -->
+                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-amber-950/80 text-amber-400 flex items-center justify-center text-2xl border border-amber-800/50 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-python"></i>
+                        </div>
+                        <span class="text-xs font-mono text-amber-400 bg-amber-950/50 px-2.5 py-1 rounded-md border border-amber-800/40">Langages SIO</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-cyan-400 transition">Python, Java & GML</h3>
+                        <p class="text-xs text-slate-400 mt-1">Algorithmique, structures de données, programmation évènementielle et développement de jeux vidéo sous GameMaker Studio.</p>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-amber-500 to-orange-500 h-full rounded-full" style="width: 80%;"></div>
+                    </div>
+                </div>
+
+                <!-- Card 4: UI Toolkit & System Tools -->
+                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-950/80 text-emerald-400 flex items-center justify-center text-2xl border border-emerald-800/50 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <span class="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-2.5 py-1 rounded-md border border-emerald-800/40">UI / UX 3D</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-cyan-400 transition">UI Toolkit (UXML / USS)</h3>
+                        <p class="text-xs text-slate-400 mt-1">Création d'interfaces utilisateur modernes style web adaptées aux logiciels Unity, gestion de variables globales et thèmes dynamiques.</p>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full" style="width: 88%;"></div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Pipeline Média & Export -->
+                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-rose-950/80 text-rose-400 flex items-center justify-center text-2xl border border-rose-800/50 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-file-video"></i>
+                        </div>
+                        <span class="text-xs font-mono text-rose-400 bg-rose-950/50 px-2.5 py-1 rounded-md border border-rose-800/40">Media Processing</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-cyan-400 transition">FFmpeg & Flux Audio/Vidéo</h3>
+                        <p class="text-xs text-slate-400 mt-1">Moteur d'exportation de données, capture image par image, mixage de pistes audio WAV et assemblage automatisé de séquences vidéo MP4.</p>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-rose-500 to-pink-500 h-full rounded-full" style="width: 82%;"></div>
+                    </div>
+                </div>
+
+                <!-- Card 6: Environnement de travail -->
+                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-blue-950/80 text-blue-400 flex items-center justify-center text-2xl border border-blue-800/50 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-terminal"></i>
+                        </div>
+                        <span class="text-xs font-mono text-blue-400 bg-blue-950/50 px-2.5 py-1 rounded-md border border-blue-800/40">Outillage</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-cyan-400 transition">VS Code, Git & JSON</h3>
+                        <p class="text-xs text-slate-400 mt-1">Gestion de versions, formatage JSON pour la persistance des données et utilisation experte des IDE pour le refactoring et le débogage.</p>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-blue-500 to-cyan-400 h-full rounded-full" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- STAGE DE JUIN - LAFABRIQUE D'UNIVERS -->
+        <section id="stage" class="scroll-mt-24 space-y-8 scroll-reveal">
+            <div class="bg-gradient-to-r from-[#161b2e] via-[#1a2238] to-[#12131C] p-6 sm:p-10 rounded-3xl border border-slate-800 relative overflow-hidden glow-orange">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+                    <div class="space-y-3 max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-amber-950/80 text-amber-300 rounded-full text-xs font-semibold border border-amber-800/60">
+                            <i class="fa-solid fa-building"></i>
+                            <span>Stage Professionnel Juin 2026 – Juillet 2026</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                            LaFabrique D'Univers (Lille)
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            <strong>Mission :</strong> Conception et développement intégral d'un logiciel de montage et d'animation 3D sous Unity (C#) nommé <strong>"LFU Anim Maker 3D"</strong>. L'objectif principal est de démocratiser la création d'animations 3D grâce à une méthode de montage fluide et intuitive destinée à un public non technique.
+                        </p>
+                    </div>
+
+                    <div class="shrink-0 bg-[#0d0f17]/80 p-5 rounded-2xl border border-slate-800 space-y-2 text-xs font-mono">
+                        <div class="text-slate-400">Projet : <span class="text-cyan-400 font-bold">LFU Anim Maker 3D</span></div>
+                        <div class="text-slate-400">Lieu : <span class="text-white">Lille (59000)</span></div>
+                        <div class="text-slate-400">Rôle : <span class="text-amber-400 font-bold">Développeur C# / Unity</span></div>
+                        <div class="text-slate-400">Framework : <span class="text-purple-400">UI Toolkit (UXML/USS)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille des réalisations clés du stage -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-cyan-950 text-cyan-400 flex items-center justify-center font-bold">
+                        1
+                    </div>
+                    <h3 class="text-base font-bold text-white">Interface & Timeline Multi-pistes</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Création d'un éditeur ergonomique basé sur <strong>UI Toolkit (UXML / USS)</strong> permettant d'ordonner chronologiquement les clips de caméras, de personnages, de décors et d'objets interactifs.
+                    </p>
+                </div>
+
+                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-purple-950 text-purple-400 flex items-center justify-center font-bold">
+                        2
+                    </div>
+                    <h3 class="text-base font-bold text-white">Système de Placement 3D Interactif</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Implémentation de marqueurs visuels au sol, de points de déplacement pour les acteurs (points A, B, C), d'ancrage d'accessoires sur le squelette 3D et de gestion dynamique des lumières et ambiances.
+                    </p>
+                </div>
+
+                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-amber-950 text-amber-400 flex items-center justify-center font-bold">
+                        3
+                    </div>
+                    <h3 class="text-base font-bold text-white">Moteur de Rendu & Exportation MP4</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Déploiement d'un système de capture image par image via <code>RenderTexture</code>, mixage des pistes audio de dialogues (.wav), affichage dynamique des sous-titres et assemblage MP4 automatisé avec <strong>FFmpeg</strong>.
+                    </p>
+                </div>
+
+                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-950 text-emerald-400 flex items-center justify-center font-bold">
+                        4
+                    </div>
+                    <h3 class="text-base font-bold text-white">Fiabilisation & Résolution de Bugs</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Optimisation poussée des performances, prévention des crashs lors des flux d'exportation, résolution des <em>deadlocks</em> audio/vidéo et sécurisation des accès aux tableaux de données.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ARCHITECTURE DE "LFU ANIM MAKER 3D" (EXPLORATEUR INTERACTIF) -->
+        <section id="architecture" class="scroll-mt-24 space-y-8 scroll-reveal">
+            <div class="border-b border-slate-800 pb-4">
+                <div class="flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-wider mb-1">
+                    <i class="fa-solid fa-diagram-project"></i> Guide d'Architecture Logicielle
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+                    Architecture "Studio de Cinéma" du Projet 3D
+                </h2>
+                <p class="text-slate-400 text-sm mt-1">
+                    Découpage modulaire du code Unity C# selon le principe d'isolation des rôles : chaque composant agit comme un pôle du studio.
+                </p>
+            </div>
+
+            <!-- TABBED INTERFACE ARCHITECTURE -->
+            <div class="bg-[#1a1c29] rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+                
+                <!-- Tab Buttons Navigation -->
+                <div class="flex flex-wrap border-b border-slate-800 bg-[#12131C] p-2 gap-2 text-xs font-mono">
+                    <button onclick="switchArchTab('data')" id="tab-btn-data" class="tab-btn active px-4 py-2 rounded-lg border border-transparent font-medium hover:text-cyan-400 transition flex items-center gap-2">
+                        <i class="fa-solid fa-id-card text-purple-400"></i> 1. Core Data
+                    </button>
+                    <button onclick="switchArchTab('save')" id="tab-btn-save" class="tab-btn px-4 py-2 rounded-lg border border-transparent font-medium hover:text-cyan-400 transition flex items-center gap-2">
+                        <i class="fa-solid fa-box-archive text-amber-400"></i> 2. Core SaveSystem
+                    </button>
+                    <button onclick="switchArchTab('db')" id="tab-btn-db" class="tab-btn px-4 py-2 rounded-lg border border-transparent font-medium hover:text-cyan-400 transition flex items-center gap-2">
+                        <i class="fa-solid fa-database text-emerald-400"></i> 3. Core Databases
+                    </button>
+                    <button onclick="switchArchTab('controllers')" id="tab-btn-controllers" class="tab-btn px-4 py-2 rounded-lg border border-transparent font-medium hover:text-cyan-400 transition flex items-center gap-2">
+                        <i class="fa-solid fa-brain text-rose-400"></i> 4. Controllers
+                    </button>
+                    <button onclick="switchArchTab('ui')" id="tab-btn-ui" class="tab-btn px-4 py-2 rounded-lg border border-transparent font-medium hover:text-cyan-400 transition flex items-center gap-2">
+                        <i class="fa-solid fa-paintbrush text-cyan-400"></i> 5. UI Elements
+                    </button>
+                    <button onclick="switchArchTab('preview')" id="tab-btn-preview" class="tab-btn px-4 py-2 rounded-lg border border-transparent font-medium hover:text-cyan-400 transition flex items-center gap-2">
+                        <i class="fa-solid fa-video text-blue-400"></i> 6. Preview Stage 3D
+                    </button>
+                </div>
+
+                <!-- Tab Content 1: Core Data -->
+                <div id="arch-tab-data" class="arch-tab-panel p-6 sm:p-8 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2 rounded-lg bg-purple-950 text-purple-400 font-mono text-sm border border-purple-800/50">Les Fiches Bristol</span>
+                        <h3 class="text-lg font-bold text-white">1. Core Data (Classes de Données Pure)</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Ces fichiers n'ont pas de cerveau et ne réalisent aucune action. Ce sont de simples fiches d'identité (cartes en carton) qui retiennent les choix de l'utilisateur en mémoire.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-purple-400 font-bold">LfuProfile.cs</span>
+                            <p class="text-slate-400 text-[11px]">Carte d'identité du joueur (Pseudo, avatar, date de création).</p>
+                        </div>
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-purple-400 font-bold">AnimProjectData.cs</span>
+                            <p class="text-slate-400 text-[11px]">Le Grand Classeur du film. Porte le titre du projet et contient toutes les séquences.</p>
+                        </div>
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-purple-400 font-bold">AnimPlanData.cs</span>
+                            <p class="text-slate-400 text-[11px]">La fiche d'une séquence du Storyboard (Ambiance, lumières, acteurs présentés).</p>
+                        </div>
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-purple-400 font-bold">AnimPostitData.cs</span>
+                            <p class="text-slate-400 text-[11px]">Clip positionné sur la Timeline (Action, position Caméra, Dialogue audio).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 2: Core SaveSystem -->
+                <div id="arch-tab-save" class="arch-tab-panel p-6 sm:p-8 space-y-4 hidden">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2 rounded-lg bg-amber-950 text-amber-400 font-mono text-sm border border-amber-800/50">Les Archivistes</span>
+                        <h3 class="text-lg font-bold text-white">2. Core SaveSystem (Gestionnaires de Persistance JSON)</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Ce sont les secrétaires du studio. Ils prennent les fiches bristol en mémoire et les écrivent en vrais fichiers structurés (JSON) sur le disque dur.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-amber-400 font-bold">LfuProfileManager.cs</span>
+                            <p class="text-slate-400 text-[11px]">Le gardien des profils. Crée, charge et sauvegarde les utilisateurs.</p>
+                        </div>
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-amber-400 font-bold">AnimProjectManager.cs</span>
+                            <p class="text-slate-400 text-[11px]">Crée le dossier "Mon Film" sur l'ordinateur et le sauvegarde sur disque.</p>
+                        </div>
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-amber-400 font-bold">AnimProjectSession.cs</span>
+                            <p class="text-slate-400 text-[11px]">La table de travail active qui retient quel film est actuellement ouvert.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 3: Core Databases -->
+                <div id="arch-tab-db" class="arch-tab-panel p-6 sm:p-8 space-y-4 hidden">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2 rounded-lg bg-emerald-950 text-emerald-400 font-mono text-sm border border-emerald-800/50">Le Catalogue IKEA</span>
+                        <h3 class="text-lg font-bold text-white">3. Core Databases & ScriptableObjects</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Catalogues 3D en lecture seule configurés directement dans l'Inspector d'Unity sans écrire de code supplémentaire.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-emerald-400 font-bold">AnimCharacterDB</span>
+                            <p class="text-slate-400 text-[11px]">Catalogue des mannequins 3D, skins, icônes et textures associées.</p>
+                        </div>
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-emerald-400 font-bold">AnimDecorDB</span>
+                            <p class="text-slate-400 text-[11px]">Catalogue des décors 3D et des marqueurs de sol interactifs.</p>
+                        </div>
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-emerald-400 font-bold">AnimObjectDB</span>
+                            <p class="text-slate-400 text-[11px]">Catalogue des accessoires 3D (épées, chapeaux, mobilier de scène).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 4: Controllers -->
+                <div id="arch-tab-controllers" class="arch-tab-panel p-6 sm:p-8 space-y-4 hidden">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2 rounded-lg bg-rose-950 text-rose-400 font-mono text-sm border border-rose-800/50">Les Chefs d'Orchestre</span>
+                        <h3 class="text-lg font-bold text-white">4. Controllers (Cerveaux Applicatifs)</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Ils font la jonction entre l'interface utilisateur UI Toolkit, les données JSON et le moteur de rendu 3D.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-rose-400 font-bold">AnimMakerLauncherController</span>
+                            <p class="text-slate-400 text-[11px]">Cerveau de l'écran d'accueil (Création/Chargement de profil et projet).</p>
+                        </div>
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-rose-400 font-bold">AnimEditorController</span>
+                            <p class="text-slate-400 text-[11px]">Cerveau du Storyboard. Récupère les données et remplit la grille UI.</p>
+                        </div>
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-rose-400 font-bold">MiseEnSceneController</span>
+                            <p class="text-slate-400 text-[11px]">Gestion de la Timeline, glisser-déposer de clips, calcul d'interpolation (Lerp).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 5: UI Elements -->
+                <div id="arch-tab-ui" class="arch-tab-panel p-6 sm:p-8 space-y-4 hidden">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2 rounded-lg bg-cyan-950 text-cyan-400 font-mono text-sm border border-cyan-800/50">Le Web-Design Unity</span>
+                        <h3 class="text-lg font-bold text-white">5. UI Elements (UXML & USS Styles)</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Structure HTML-like (UXML) et feuilles de style CSS-like (USS) éditées via le UI Builder d'Unity.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-cyan-400 font-bold">AnimEditor.uxml / .uss</span>
+                            <p class="text-slate-400 text-[11px]">Squelette et peinture de l'éditeur principal du studio.</p>
+                        </div>
+                        <div class="p-3 bg-[#12131C] rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <span class="text-cyan-400 font-bold">LFU_Theme.uss</span>
+                            <p class="text-slate-400 text-[11px]">Variables de couleurs globales (Bleu nuit LFU, Orange Accent, typographies).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 6: Preview Stage 3D -->
+                <div id="arch-tab-preview" class="arch-tab-panel p-6 sm:p-8 space-y-4 hidden">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2 rounded-lg bg-blue-950 text-blue-400 font-mono text-sm border border-blue-800/50">Le Plateau de Tournage</span>
+                        <h3 class="text-lg font-bold text-white">6. Preview3D (AnimPreviewStage.cs)</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Isolé de l'interface graphique : il instancie les modèles 3D (<code>Instantiate</code>), génère les <code>RenderTextures</code> et calcule la rotation orbitale de la caméra au mulot.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- PREUVES DE STAGE, ARBORESCENCE & CODE EXTRACTS (EXIGENCES BTS) -->
+        <section id="preuves" class="scroll-mt-24 space-y-8 scroll-reveal">
+            <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-3">
+                        <i class="fa-solid fa-folder-tree text-cyan-400"></i>
+                        <span>Preuves de Réalisation & Code C#</span>
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1">
+                        Éléments justificatifs du projet, arborescence Unity officielle et extraits de code pour la validation des compétences du BTS SIO.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3 Columns Evidence Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- Proof 1: Unity Directory Structure -->
+                <div class="bg-[#1a1c29] rounded-2xl border border-slate-800 p-6 flex flex-col justify-between space-y-4 hover:border-cyan-500/50 transition">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-mono bg-cyan-950 text-cyan-400 px-2.5 py-1 rounded border border-cyan-800/50 uppercase">Preuve 1 - Arborescence</span>
+                            <i class="fa-solid fa-sitemap text-slate-500"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Arborescence Officielle du Projet Unity</h3>
+                        <p class="text-xs text-slate-400">Organisation stricte du dossier <code>Assets/LFU_AnimMaker/</code> garantissant le maintien des références inter-fichiers.</p>
+                        
+                        <!-- Simulated Folder Tree Widget -->
+                        <div class="bg-unity-codeBg p-3 rounded-xl border border-slate-800 text-[11px] font-mono text-slate-300 space-y-1">
+                            <div class="text-cyan-400"><i class="fa-regular fa-folder-open mr-1"></i> Assets/LFU_AnimMaker/</div>
+                            <div class="pl-3 text-slate-400"><i class="fa-regular fa-folder text-amber-400 mr-1"></i> 1_Scripts/</div>
+                            <div class="pl-6 text-slate-400">├── Core_Data/</div>
+                            <div class="pl-6 text-slate-400">├── Core_SaveSystem/</div>
+                            <div class="pl-6 text-slate-400">└── Controllers/</div>
+                            <div class="pl-3 text-slate-400"><i class="fa-regular fa-folder text-purple-400 mr-1"></i> 2_UI_Elements/</div>
+                            <div class="pl-3 text-slate-400"><i class="fa-regular fa-folder text-emerald-400 mr-1"></i> 3_ScriptableObjects/</div>
+                        </div>
+                    </div>
+
+                    <button onclick="openProofModal('tree')" class="w-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold py-2.5 rounded-xl border border-slate-700 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Inspecter l'Arborescence Complète</span>
+                    </button>
+                </div>
+
+                <!-- Proof 2: Inspector ScriptableObject Config -->
+                <div class="bg-[#1a1c29] rounded-2xl border border-slate-800 p-6 flex flex-col justify-between space-y-4 hover:border-cyan-500/50 transition">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-mono bg-purple-950 text-purple-400 px-2.5 py-1 rounded border border-purple-800/50 uppercase">Preuve 2 - ScriptableObject</span>
+                            <i class="fa-solid fa-sliders text-slate-500"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Inspector & Configuration sans Code</h3>
+                        <p class="text-xs text-slate-400">Gestion dynamique des éléments du jeu (Personnages, Thèmes, Couleurs LFU) via l'Inspector d'Unity.</p>
+                        
+                        <!-- Inspector Preview Mock -->
+                        <div class="bg-unity-codeBg p-3 rounded-xl border border-slate-800 text-[11px] font-mono text-slate-300 space-y-1.5">
+                            <div class="text-purple-400 font-bold border-b border-slate-800 pb-1">All_character_DB (AnimCharacterDB)</div>
+                            <div class="flex justify-between text-[10px]">
+                                <span class="text-slate-400">Available Characters:</span>
+                                <span class="text-amber-400">3 Models</span>
+                            </div>
+                            <div class="pl-2 border-l border-slate-700 space-y-0.5 text-[10px]">
+                                <div class="text-slate-300">• Yellow_witch (Prefab + Textures)</div>
+                                <div class="text-slate-300">• Old_Soul (Prefab + Textures)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="openProofModal('inspector')" class="w-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold py-2.5 rounded-xl border border-slate-700 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Consulter la Config Inspector</span>
+                    </button>
+                </div>
+
+                <!-- Proof 3: C# Code Architecture -->
+                <div class="bg-[#1a1c29] rounded-2xl border border-slate-800 p-6 flex flex-col justify-between space-y-4 hover:border-cyan-500/50 transition">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-mono bg-amber-950 text-amber-400 px-2.5 py-1 rounded border border-amber-800/50 uppercase">Preuve 3 - Code C#</span>
+                            <i class="fa-solid fa-code text-slate-500"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Extrait Code C# : Controllers & Events</h3>
+                        <p class="text-xs text-slate-400">Implémentation propre sous Unity, gestion du cycle de vie et séparation des responsabilités.</p>
+                        
+                        <!-- Code Snippet Mini -->
+                        <div class="bg-unity-codeBg p-3 rounded-xl border border-slate-800 text-[11px] font-mono text-slate-300 overflow-x-auto">
+                            <span class="token-keyword">public class</span> <span class="token-class">AnimEditorController</span> : <span class="token-type">MonoBehaviour</span> {<br>
+                            &nbsp;&nbsp;<span class="token-keyword">public</span> <span class="token-type">AnimCharacterDB</span> characterDB;<br>
+                            &nbsp;&nbsp;<span class="token-keyword">private void</span> <span class="token-function">Start</span>() { ... }<br>
+                            }
+                        </div>
+                    </div>
+
+                    <button onclick="openProofModal('code')" class="w-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold py-2.5 rounded-xl border border-slate-700 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Afficher le Fichier Source C#</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="scroll-mt-24 scroll-reveal">
+            <div class="bg-[#1a1c29] rounded-3xl p-6 sm:p-10 border border-slate-800 text-center space-y-6 max-w-4xl mx-auto">
+                <div class="w-16 h-16 rounded-2xl bg-cyan-950 text-cyan-400 flex items-center justify-center text-3xl mx-auto border border-cyan-800/50 shadow-lg">
+                    <i class="fa-regular fa-paper-plane"></i>
+                </div>
+
+                <div class="space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Me Contacter & Échanger</h2>
+                    <p class="text-slate-400 text-sm max-w-xl mx-auto">
+                        Disponible pour échanger sur mes compétences, mes projets ou une opportunité professionnelle.
+                    </p>
+                </div>
+
+                <!-- Contact Card -->
+                <div class="p-6 bg-[#12131C] rounded-2xl border border-slate-800 max-w-xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-white text-slate-950 rounded-xl flex items-center justify-center text-2xl shrink-0 shadow">
+                            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Janisse Masondahy</h4>
+                            <p class="text-xs text-slate-400">Contact rapide et direct</p>
+                        </div>
+                    </div>
+                    <a href="https://www.linkedin.com/in/janisse-masondahy-7461b83b6/" target="_blank" rel="noopener noreferrer" class="linkedin-link inline-flex items-center justify-center gap-2 w-full sm:w-auto text-center font-bold text-xs px-5 py-3 rounded-xl transition">
+                        <i class="fa-brands fa-linkedin text-base" aria-hidden="true"></i>
+                        LinkedIn
+                    </a>
+                </div>
+
+                <div class="text-xs font-mono text-slate-500 pt-2">
+                    E-mail : <span class="text-slate-300">janisse.masondahy@bts-sio.fr</span> • Lycée polyvalent Carnot
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-[#12131C] border-t border-slate-800 py-8 text-center text-xs text-slate-500 font-mono">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>© <span id="current-year">2026</span> — Janisse Masondahy. Portfolio de BTS SIO Option SLAM.</p>
+            <p class="text-slate-600">Projet présenté pour l'épreuve "Organiser son développement professionnel".</p>
+        </div>
+    </footer>
+
+
+    <!-- MODAL POPUP FOR DETAILED PROOFS -->
+    <div id="proof-modal" class="proof-modal-backdrop fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4" aria-hidden="true">
+        <div id="proof-modal-content" class="proof-modal-content bg-[#1a1c29] rounded-2xl border border-slate-800 max-w-3xl w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeProofModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center">
+                &times;
+            </button>
+
+            <!-- Modal Content Injector -->
+            <div id="modal-body" class="space-y-4">
+                <!-- Injected via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT CODE -->
+    <script>
+        // Update year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        const scrollRevealSections = document.querySelectorAll('.scroll-reveal');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+            scrollRevealSections.forEach(section => section.classList.add('is-visible'));
+        } else {
+            document.body.classList.add('scroll-reveals-ready');
+
+            const scrollRevealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            scrollRevealSections.forEach(section => scrollRevealObserver.observe(section));
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Switch Architecture Tabs
+        function switchArchTab(tabId) {
+            const tabs = ['data', 'save', 'db', 'controllers', 'ui', 'preview'];
+            if (!tabs.includes(tabId)) return;
+
+            tabs.forEach(t => {
+                const content = document.getElementById('arch-tab-' + t);
+                const btn = document.getElementById('tab-btn-' + t);
+                if (content) content.classList.add('hidden');
+                if (btn) btn.classList.remove('active');
+            });
+
+            const activeContent = document.getElementById('arch-tab-' + tabId);
+            const activeBtn = document.getElementById('tab-btn-' + tabId);
+            if (activeContent) {
+                activeContent.classList.remove('hidden');
+                activeContent.classList.remove('is-entering');
+                void activeContent.offsetWidth;
+                activeContent.classList.add('is-entering');
+            }
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        // Open Proof Modal
+        function openProofModal(type) {
+            const modal = document.getElementById('proof-modal');
+            const body = document.getElementById('modal-body');
+            const content = document.getElementById('proof-modal-content');
+
+            if (type === 'tree') {
+                body.innerHTML = `
+                    <div class="flex items-center gap-2 text-cyan-400 font-mono text-xs font-bold uppercase">
+                        <i class="fa-solid fa-sitemap"></i> Preuve 1 - Structure du projet Unity
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Arborescence Complète "Assets/LFU_AnimMaker/"</h3>
+                    <p class="text-xs text-slate-300">Structure de dossiers validée lors du stage chez LaFabrique D'Univers :</p>
+                    <div class="bg-unity-codeBg p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto leading-relaxed">
+                        Assets/<br>
+                        └── LFU_AnimMaker/<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;├── 1_Scripts/<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── Core_Data/ (Classes Data.cs - Cartes d'identité)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── Core_SaveSystem/ (Manager.cs & Session.cs)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── Core_Databases/ (Catalogues DB.cs)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── Controllers/ (Cerveaux d'animation & Timeline)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── Preview3D/ (Stage 3D et RenderTextures)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── Configs/ (ScriptableObjects télécommandes)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;├── 2_UI_Elements/ (Fichiers .uxml et .uss pour UI Toolkit)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;├── 3_ScriptableObjects/ (Bases de données configurables)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;└── 4_Prefabs_3D/ (Modèles 3D, textures et rigs)
+                    </div>
+                `;
+            } else if (type === 'inspector') {
+                body.innerHTML = `
+                    <div class="flex items-center gap-2 text-purple-400 font-mono text-xs font-bold uppercase">
+                        <i class="fa-solid fa-sliders"></i> Preuve 2 - ScriptableObject Inspector
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Ajout de Contenu 3D sans Modification de Code</h3>
+                    <p class="text-xs text-slate-300">L'architecture développée permet à un graphiste ou utilisateur non-technique d'ajouter un personnage 3D dans <code>All_character_DB</code> directement depuis Unity :</p>
+                    <div class="bg-unity-codeBg p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 space-y-2">
+                        <div class="text-amber-400 font-bold border-b border-slate-800 pb-2">Inspector > All_character_DB (AnimCharacterDB)</div>
+                        <div class="grid grid-cols-2 gap-2 text-[11px]">
+                            <div>Script: <span class="text-cyan-400">AnimCharacterDB.cs</span></div>
+                            <div>Available Characters: <span class="text-purple-400">3</span></div>
+                        </div>
+                        <div class="p-2 bg-slate-900 rounded border border-slate-800 text-[11px] space-y-1">
+                            <div class="font-bold text-slate-200">Element 0 : Yellow_witch</div>
+                            <div class="text-slate-400">Skin Id : "Yellow_witch"</div>
+                            <div class="text-slate-400">Icon : Icone_Yellow_Witch.png</div>
+                            <div class="text-slate-400">Prefab 3D : Prefab Yellow Witch.prefab</div>
+                        </div>
+                        <p class="text-[11px] text-emerald-400 pt-1"><i class="fa-solid fa-check mr-1"></i> Résultat : Le personnage apparaît immédiatement dans l'interface UI Toolkit !</p>
+                    </div>
+                `;
+            } else if (type === 'code') {
+                body.innerHTML = `
+                    <div class="flex items-center gap-2 text-amber-400 font-mono text-xs font-bold uppercase">
+                        <i class="fa-solid fa-code"></i> Preuve 3 - Source Code C# (Extrait Controller)
+                    </div>
+                    <h3 class="text-lg font-bold text-white">AnimEditorController.cs (Chef d'orchestre du Storyboard)</h3>
+                    <p class="text-xs text-slate-300">Exemple de code C# nettoyé et commenté implémenté pendant le stage :</p>
+                    <div class="bg-unity-codeBg p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto leading-relaxed">
+                        <span class="token-keyword">using</span> UnityEngine;<br>
+                        <span class="token-keyword">using</span> UnityEngine.UIElements;<br><br>
+                        <span class="token-keyword">public class</span> <span class="token-class">AnimEditorController</span> : <span class="token-type">MonoBehaviour</span> {<br>
+                        &nbsp;&nbsp;[Header(<span class="token-string">"Configs & Bases de données"</span>)]<br>
+                        &nbsp;&nbsp;<span class="token-keyword">public</span> <span class="token-type">AnimEditorConfig</span> config;<br>
+                        &nbsp;&nbsp;<span class="token-keyword">public</span> <span class="token-type">AnimCharacterDB</span> characterDB;<br><br>
+                        &nbsp;&nbsp;<span class="token-keyword">private</span> <span class="token-type">VisualElement</span> root;<br><br>
+                        &nbsp;&nbsp;<span class="token-keyword">private void</span> <span class="token-function">OnEnable</span>() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="token-type">UIDocument</span> uiDoc = GetComponent&lt;<span class="token-type">UIDocument</span>&gt;();<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;root = uiDoc.rootVisualElement;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="token-comment">// Initialisation du storyboard et chargement des données</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="token-function">InitializeUI</span>();<br>
+                        &nbsp;&nbsp;}<br>
+                        }
+                    </div>
+                `;
+            }
+
+            if (!body.innerHTML.trim()) return;
+
+            modal.classList.remove('hidden', 'is-closing');
+            modal.setAttribute('aria-hidden', 'false');
+            content.classList.remove('is-closing', 'is-opening');
+            void modal.offsetWidth;
+            modal.classList.add('is-opening');
+            content.classList.add('is-opening');
+        }
+
+        function closeProofModal() {
+            const modal = document.getElementById('proof-modal');
+            const content = document.getElementById('proof-modal-content');
+
+            if (modal.classList.contains('hidden') || modal.classList.contains('is-closing')) return;
+
+            modal.classList.remove('is-opening');
+            content.classList.remove('is-opening');
+            modal.classList.add('is-closing');
+            content.classList.add('is-closing');
+            modal.setAttribute('aria-hidden', 'true');
+
+            window.setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('is-closing');
+                content.classList.remove('is-closing');
+            }, 180);
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('proof-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeProofModal();
+        });
+    </script>
+</body>
+</html>
