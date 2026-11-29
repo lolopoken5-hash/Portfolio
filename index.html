@@ -304,6 +304,20 @@
             color: #ffffff !important;
         }
 
+        .gmail-link {
+            color: #3c4043;
+            background: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 8px 24px rgba(234, 67, 53, 0.18);
+        }
+
+        .gmail-link:hover {
+            color: #202124;
+            background: #f1f3f4;
+            box-shadow: 0 12px 30px rgba(234, 67, 53, 0.3);
+            transform: translateY(-2px);
+        }
+
     </style>
 </head>
 <body class="bg-[#0d0f17] text-slate-200 antialiased selection:bg-cyan-500 selection:text-black">
@@ -973,10 +987,22 @@
                             <p class="text-xs text-slate-400">Contact rapide et direct</p>
                         </div>
                     </div>
-                    <a href="https://www.linkedin.com/in/janisse-masondahy-7461b83b6/" target="_blank" rel="noopener noreferrer" class="linkedin-link inline-flex items-center justify-center gap-2 w-full sm:w-auto text-center font-bold text-xs px-5 py-3 rounded-xl transition">
-                        <i class="fa-brands fa-linkedin text-base" aria-hidden="true"></i>
-                        LinkedIn
-                    </a>
+                    <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                        <a href="https://www.linkedin.com/in/janisse-masondahy-7461b83b6/" target="_blank" rel="noopener noreferrer" class="linkedin-link inline-flex items-center justify-center gap-2 w-full sm:w-auto text-center font-bold text-xs px-5 py-3 rounded-xl transition">
+                            <i class="fa-brands fa-linkedin text-base" aria-hidden="true"></i>
+                            LinkedIn
+                        </a>
+                        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=janisse.masondahy%40gmail.com" target="_blank" rel="noopener noreferrer" class="gmail-link inline-flex items-center justify-center gap-2 w-full sm:w-auto text-center font-bold text-xs px-5 py-3 rounded-xl transition" aria-label="Envoyer un e-mail à janisse.masondahy@gmail.com avec Gmail">
+                            <svg viewBox="0 0 48 48" class="w-4 h-4 shrink-0" aria-hidden="true" focusable="false">
+                                <path fill="#4285F4" d="M6 12.5v23c0 1.4 1.1 2.5 2.5 2.5H13V20.1L6 12.5z"/>
+                                <path fill="#34A853" d="M35 38h4.5c1.4 0 2.5-1.1 2.5-2.5v-23L35 20.1V38z"/>
+                                <path fill="#EA4335" d="M35 10.5v9.6l7-7.6v-.1c0-2.5-2-4.5-4.5-4.5-1 0-1.9.4-2.5 1z"/>
+                                <path fill="#FBBC04" d="M13 20.1v-9.6c-.7-.6-1.6-1-2.5-1C8 9.5 6 11.5 6 14v.1l7 6z"/>
+                                <path fill="#C5221F" d="M35 10.5 24 19 13 10.5v9.6l11 8.5 11-8.5v-9.6z"/>
+                            </svg>
+                            Gmail
+                        </a>
+                    </div>
                 </div>
 
                 <div class="text-xs font-mono text-slate-500 pt-2">
