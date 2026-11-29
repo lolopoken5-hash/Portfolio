@@ -51,6 +51,11 @@
             --lavender: #c6b4ff;
             --gold: #f8d38d;
             --green: #aee6b2;
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -60,10 +65,23 @@
             color: var(--text);
         }
 
+        a,
+        button {
+            -webkit-tap-highlight-color: transparent;
+            transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+            transition-duration: 240ms;
+            transition-timing-function: var(--ease-smooth);
+        }
+
+        :where(a, button):focus-visible {
+            outline: 2px solid var(--pink);
+            outline-offset: 3px;
+        }
+
         body.scroll-reveals-ready .scroll-reveal {
             opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 650ms ease, transform 650ms ease;
+            transform: translateY(20px);
+            transition: opacity 700ms var(--ease-smooth), transform 700ms var(--ease-smooth);
         }
 
         body.scroll-reveals-ready .scroll-reveal.is-visible {
@@ -73,8 +91,8 @@
 
         body.scroll-reveals-ready .scroll-reveal .grid > * {
             opacity: 0;
-            transform: translateY(16px);
-            transition: opacity 500ms ease, transform 500ms ease;
+            transform: translateY(14px);
+            transition: opacity 480ms var(--ease-smooth), transform 480ms var(--ease-smooth);
         }
 
         body.scroll-reveals-ready .scroll-reveal.is-visible .grid > * {
@@ -83,31 +101,128 @@
         }
 
         body.scroll-reveals-ready .scroll-reveal.is-visible .grid > *:nth-child(2) {
-            transition-delay: 80ms;
+            transition-delay: 60ms;
         }
 
         body.scroll-reveals-ready .scroll-reveal.is-visible .grid > *:nth-child(3) {
-            transition-delay: 160ms;
+            transition-delay: 120ms;
         }
 
         body.scroll-reveals-ready .scroll-reveal.is-visible .grid > *:nth-child(4) {
-            transition-delay: 240ms;
+            transition-delay: 180ms;
         }
 
         body.scroll-reveals-ready .scroll-reveal.is-visible .grid > *:nth-child(5) {
-            transition-delay: 320ms;
+            transition-delay: 240ms;
         }
 
         body.scroll-reveals-ready .scroll-reveal.is-visible .grid > *:nth-child(6) {
-            transition-delay: 400ms;
+            transition-delay: 300ms;
+        }
+
+        .interactive-card {
+            transition: transform 320ms var(--ease-smooth), box-shadow 320ms var(--ease-smooth), border-color 320ms var(--ease-smooth);
+        }
+
+        body.scroll-reveals-ready .scroll-reveal .grid > .interactive-card {
+            transition: opacity 480ms var(--ease-smooth), transform 480ms var(--ease-smooth), box-shadow 320ms var(--ease-smooth), border-color 320ms var(--ease-smooth);
+        }
+
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            .interactive-card:hover,
+            .interactive-card:focus-within {
+                transform: translateY(-4px);
+                border-color: rgba(247, 168, 255, 0.3);
+                box-shadow: 0 18px 38px rgba(0, 0, 0, 0.2);
+            }
+
+            body.scroll-reveals-ready .scroll-reveal .grid > .interactive-card:hover,
+            body.scroll-reveals-ready .scroll-reveal .grid > .interactive-card:focus-within {
+                transition-delay: 0ms;
+                transform: translateY(-4px);
+            }
+        }
+
+        .hero-cta {
+            transition: transform 260ms var(--ease-smooth), box-shadow 260ms var(--ease-smooth), border-color 260ms var(--ease-smooth);
+        }
+
+        .hero-cta i {
+            transition: transform 260ms var(--ease-smooth);
+        }
+
+        .hero-cta:focus-visible {
+            transform: translateY(-3px);
+        }
+
+        .hero-cta-cv:focus-visible {
+            box-shadow: 0 14px 28px rgba(244, 63, 94, 0.22);
+        }
+
+        .hero-cta-stage:focus-visible {
+            box-shadow: 0 14px 28px rgba(34, 211, 238, 0.2);
+        }
+
+        .hero-cta-cv:focus-visible i {
+            transform: translateY(-2px) scale(1.12);
+        }
+
+        .hero-cta-stage:focus-visible i {
+            transform: translateY(-2px) rotate(12deg);
+        }
+
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            .hero-cta:hover {
+                transform: translateY(-3px);
+            }
+
+            .hero-cta-cv:hover {
+                border-color: rgba(251, 113, 133, 0.65);
+                box-shadow: 0 14px 28px rgba(244, 63, 94, 0.22);
+            }
+
+            .hero-cta-stage:hover {
+                border-color: rgba(103, 232, 249, 0.55);
+                box-shadow: 0 14px 28px rgba(34, 211, 238, 0.2);
+            }
+
+            .hero-cta-cv:hover i {
+                transform: translateY(-2px) scale(1.12);
+            }
+
+            .hero-cta-stage:hover i {
+                transform: translateY(-2px) rotate(12deg);
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto !important;
+            }
+
             body.scroll-reveals-ready .scroll-reveal,
             body.scroll-reveals-ready .scroll-reveal .grid > * {
                 opacity: 1;
                 transform: none;
                 transition: none;
+            }
+
+            a,
+            button,
+            .interactive-card,
+            .hero-cta,
+            .hero-cta i {
+                transition: none !important;
+            }
+
+            .interactive-card:hover,
+            .interactive-card:focus-within,
+            .hero-cta,
+            .hero-cta i,
+            .linkedin-link:hover,
+            .gmail-link:hover,
+            .game-gallery-trigger:hover img {
+                transform: none !important;
             }
         }
 
@@ -165,6 +280,33 @@
             animation: proofContentExit 160ms ease both;
         }
 
+        .game-lightbox.is-opening {
+            animation: gameLightboxFadeIn 220ms ease both;
+        }
+
+        .game-lightbox.is-closing {
+            animation: gameLightboxFadeOut 240ms ease both;
+            pointer-events: none;
+        }
+
+        .game-lightbox-content.is-opening {
+            animation: gameLightboxZoomIn 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        .game-lightbox-content.is-closing {
+            animation: gameLightboxZoomOut 240ms ease both;
+        }
+
+        #game-lightbox-image.is-next,
+        #game-lightbox-details.is-next {
+            animation: gameGallerySlideNext 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        #game-lightbox-image.is-previous,
+        #game-lightbox-details.is-previous {
+            animation: gameGallerySlidePrevious 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
         @keyframes proofModalFadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
@@ -185,6 +327,36 @@
             to { opacity: 0; transform: translateY(8px) scale(0.985); }
         }
 
+        @keyframes gameLightboxFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes gameLightboxFadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        @keyframes gameLightboxZoomIn {
+            from { opacity: 0; transform: scale(0.88) translateY(14px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes gameLightboxZoomOut {
+            from { opacity: 1; transform: scale(1) translateY(0); }
+            to { opacity: 0; transform: scale(0.96) translateY(8px); }
+        }
+
+        @keyframes gameGallerySlideNext {
+            from { opacity: 0; transform: translateX(36px) scale(0.985); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
+        @keyframes gameGallerySlidePrevious {
+            from { opacity: 0; transform: translateX(-36px) scale(0.985); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
         @keyframes archTabEnter {
             from {
                 opacity: 0;
@@ -201,7 +373,15 @@
             .proof-modal-backdrop.is-opening,
             .proof-modal-backdrop.is-closing,
             .proof-modal-content.is-opening,
-            .proof-modal-content.is-closing {
+            .proof-modal-content.is-closing,
+            .game-lightbox.is-opening,
+            .game-lightbox.is-closing,
+            .game-lightbox-content.is-opening,
+            .game-lightbox-content.is-closing,
+            #game-lightbox-image.is-next,
+            #game-lightbox-image.is-previous,
+            #game-lightbox-details.is-next,
+            #game-lightbox-details.is-previous {
                 animation: none;
             }
         }
@@ -305,17 +485,25 @@
         }
 
         .gmail-link {
-            color: #3c4043;
             background: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.7);
             box-shadow: 0 8px 24px rgba(234, 67, 53, 0.18);
         }
 
+        .gmail-link,
+        .gmail-link span {
+            color: #3c4043 !important;
+        }
+
         .gmail-link:hover {
-            color: #202124;
             background: #f1f3f4;
             box-shadow: 0 12px 30px rgba(234, 67, 53, 0.3);
             transform: translateY(-2px);
+        }
+
+        .gmail-link:hover,
+        .gmail-link:hover span {
+            color: #202124 !important;
         }
 
     </style>
@@ -327,38 +515,48 @@
             <div class="flex items-center justify-between h-16">
                 
                 <!-- Logo & Name -->
-                <a href="#accueil" class="flex items-center gap-3 group">
+                <a href="#accueil" class="flex items-center gap-3 group shrink-0">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 text-slate-950 font-bold text-lg flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
                         <i class="fa-solid fa-code text-slate-950"></i>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="font-extrabold text-white text-base tracking-tight group-hover:text-cyan-400 transition">Janisse Masondahy</span>
-                            <span class="text-[10px] bg-cyan-950 text-cyan-400 px-2 py-0.5 rounded-full border border-cyan-800/50 font-mono hidden sm:inline-block">BTS SIO SLAM</span>
+                            <span class="text-[10px] bg-cyan-950 text-cyan-400 px-2 py-0.5 rounded-full border border-cyan-800/50 font-mono hidden xl:inline-block">BTS SIO SLAM</span>
                         </div>
                         <span class="text-xs text-slate-400 block">Développeur Full Stack Junior</span>
                     </div>
                 </a>
 
                 <!-- Desktop Nav -->
-                <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold text-slate-300">
-                    <a href="#accueil" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Accueil & Profil</a>
-                    <a href="#competences" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Compétences</a>
-                    <a href="#stage" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Stage (LaFabrique D'Univers)</a>
-                    <a href="#architecture" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Architecture 3D</a>
-                    <a href="#jeu-video" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Jeu vidéo</a>
-                    <a href="#preuves" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Preuves & Code</a>
-                    <a href="#contact" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Contact</a>
+                <nav class="hidden lg:flex items-center gap-0.5 text-[10px] xl:text-[11px] font-semibold text-slate-300">
+                    <a href="#accueil" class="px-1 xl:px-1.5 2xl:px-2 py-2 whitespace-nowrap rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Profil</a>
+                    <a href="#competences" class="px-1 xl:px-1.5 2xl:px-2 py-2 whitespace-nowrap rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Compétences</a>
+                    <a href="#stage" class="px-1 xl:px-1.5 2xl:px-2 py-2 whitespace-nowrap rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Stage</a>
+                    <a href="#architecture" class="px-1 xl:px-1.5 2xl:px-2 py-2 whitespace-nowrap rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Architecture 3D</a>
+                    <a href="#jeu-video" class="px-1 xl:px-1.5 2xl:px-2 py-2 whitespace-nowrap rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Jeu vidéo</a>
+                    <a href="#preuves" class="px-1 xl:px-1.5 2xl:px-2 py-2 whitespace-nowrap rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Réalisations</a>
+                    <a href="#contact" class="px-1 xl:px-1.5 2xl:px-2 py-2 whitespace-nowrap rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition">Contact</a>
                 </nav>
 
                 <!-- Action Button Contact -->
-                <div class="flex items-center gap-3">
-                    <a href="https://www.linkedin.com/in/janisse-masondahy-7461b83b6/" target="_blank" rel="noopener noreferrer" class="linkedin-link inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-slate-950 font-bold text-xs px-4 py-2 rounded-lg transition shadow-md hover:shadow-cyan-500/20 uppercase tracking-wide">
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="https://www.linkedin.com/in/janisse-masondahy-7461b83b6/" target="_blank" rel="noopener noreferrer" class="linkedin-link hidden sm:inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-slate-950 font-bold text-xs px-3 py-2 rounded-lg transition shadow-md hover:shadow-cyan-500/20 uppercase tracking-wide">
                         <i class="fa-brands fa-linkedin text-[13px]" aria-hidden="true"></i>
                         <span>LinkedIn</span>
                     </a>
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=janisse.masondahy%40gmail.com" target="_blank" rel="noopener noreferrer" class="gmail-link hidden sm:inline-flex items-center gap-2 font-bold text-xs px-3 py-2 rounded-lg transition" aria-label="Envoyer un e-mail à janisse.masondahy@gmail.com avec Gmail">
+                        <svg viewBox="0 0 48 48" class="w-4 h-4 shrink-0" aria-hidden="true" focusable="false">
+                            <path fill="#4285F4" d="M6 12.5v23c0 1.4 1.1 2.5 2.5 2.5H13V20.1L6 12.5z"/>
+                            <path fill="#34A853" d="M35 38h4.5c1.4 0 2.5-1.1 2.5-2.5v-23L35 20.1V38z"/>
+                            <path fill="#EA4335" d="M35 10.5v9.6l7-7.6v-.1c0-2.5-2-4.5-4.5-4.5-1 0-1.9.4-2.5 1z"/>
+                            <path fill="#FBBC04" d="M13 20.1v-9.6c-.7-.6-1.6-1-2.5-1C8 9.5 6 11.5 6 14v.1l7 6z"/>
+                            <path fill="#C5221F" d="M35 10.5 24 19 13 10.5v9.6l11 8.5 11-8.5v-9.6z"/>
+                        </svg>
+                        <span>Gmail</span>
+                    </a>
 
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-controls="mobile-menu" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
                         <i class="fa-solid fa-bars text-lg"></i>
                     </button>
                 </div>
@@ -366,7 +564,7 @@
         </div>
 
         <!-- Mobile Drawer Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-[#161824] border-b border-slate-800 px-4 pt-3 pb-5 space-y-2 text-sm font-medium">
+        <div id="mobile-menu" class="hidden xl:hidden bg-[#161824] border-b border-slate-800 px-4 pt-3 pb-5 space-y-2 text-sm font-medium">
             <a href="#accueil" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400">Accueil & Profil</a>
             <a href="#competences" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400">Compétences Techniques</a>
             <a href="#stage" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-cyan-400">Stage - LaFabrique D'Univers</a>
@@ -426,7 +624,12 @@
                                 <span>LinkedIn</span>
                             </a>
 
-                            <a href="#stage" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-6 py-3 rounded-xl transition border border-slate-700">
+                            <a href="capture%20du%20jeux/Cv%20finale.pdf" target="_blank" rel="noopener noreferrer" class="hero-cta hero-cta-cv inline-flex items-center gap-2 bg-rose-950/70 hover:bg-rose-900/80 text-white font-semibold px-6 py-3 rounded-xl transition border border-rose-800/60" aria-label="Ouvrir mon CV au format PDF dans un nouvel onglet">
+                                <i class="fa-regular fa-file-pdf text-rose-300" aria-hidden="true"></i>
+                                <span>Voir mon CV</span>
+                            </a>
+
+                            <a href="#stage" class="hero-cta hero-cta-stage inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-6 py-3 rounded-xl transition border border-slate-700">
                                 <i class="fa-solid fa-cube text-cyan-400"></i>
                                 <span>Voir le Projet de Stage 3D</span>
                             </a>
@@ -503,7 +706,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                 <!-- Card 1: C# & Unity Engine -->
-                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
+                <div class="interactive-card bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
                     <div class="flex items-center justify-between">
                         <div class="w-12 h-12 rounded-xl bg-purple-950/80 text-purple-400 flex items-center justify-center text-2xl border border-purple-800/50 group-hover:scale-110 transition-transform">
                             <i class="fa-brands fa-unity"></i>
@@ -520,7 +723,7 @@
                 </div>
 
                 <!-- Card 2: Web Full Stack -->
-                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
+                <div class="interactive-card bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
                     <div class="flex items-center justify-between">
                         <div class="w-12 h-12 rounded-xl bg-cyan-950/80 text-cyan-400 flex items-center justify-center text-2xl border border-cyan-800/50 group-hover:scale-110 transition-transform">
                             <i class="fa-brands fa-html5"></i>
@@ -537,7 +740,7 @@
                 </div>
 
                 <!-- Card 3: Programmation Polyvalente -->
-                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
+                <div class="interactive-card bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
                     <div class="flex items-center justify-between">
                         <div class="w-12 h-12 rounded-xl bg-amber-950/80 text-amber-400 flex items-center justify-center text-2xl border border-amber-800/50 group-hover:scale-110 transition-transform">
                             <i class="fa-brands fa-python"></i>
@@ -554,7 +757,7 @@
                 </div>
 
                 <!-- Card 4: UI Toolkit & System Tools -->
-                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
+                <div class="interactive-card bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
                     <div class="flex items-center justify-between">
                         <div class="w-12 h-12 rounded-xl bg-emerald-950/80 text-emerald-400 flex items-center justify-center text-2xl border border-emerald-800/50 group-hover:scale-110 transition-transform">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
@@ -571,7 +774,7 @@
                 </div>
 
                 <!-- Card 5: Pipeline Média & Export -->
-                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
+                <div class="interactive-card bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
                     <div class="flex items-center justify-between">
                         <div class="w-12 h-12 rounded-xl bg-rose-950/80 text-rose-400 flex items-center justify-center text-2xl border border-rose-800/50 group-hover:scale-110 transition-transform">
                             <i class="fa-solid fa-file-video"></i>
@@ -588,7 +791,7 @@
                 </div>
 
                 <!-- Card 6: Environnement de travail -->
-                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
+                <div class="interactive-card bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition group space-y-4">
                     <div class="flex items-center justify-between">
                         <div class="w-12 h-12 rounded-xl bg-blue-950/80 text-blue-400 flex items-center justify-center text-2xl border border-blue-800/50 group-hover:scale-110 transition-transform">
                             <i class="fa-solid fa-terminal"></i>
@@ -637,7 +840,7 @@
             <!-- Grille des réalisations clés du stage -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 space-y-3">
+                <div class="interactive-card bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 space-y-3">
                     <div class="w-10 h-10 rounded-lg bg-cyan-950 text-cyan-400 flex items-center justify-center font-bold">
                         1
                     </div>
@@ -647,7 +850,7 @@
                     </p>
                 </div>
 
-                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 space-y-3">
+                <div class="interactive-card bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 space-y-3">
                     <div class="w-10 h-10 rounded-lg bg-purple-950 text-purple-400 flex items-center justify-center font-bold">
                         2
                     </div>
@@ -657,7 +860,7 @@
                     </p>
                 </div>
 
-                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 space-y-3">
+                <div class="interactive-card bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 space-y-3">
                     <div class="w-10 h-10 rounded-lg bg-amber-950 text-amber-400 flex items-center justify-center font-bold">
                         3
                     </div>
@@ -667,7 +870,7 @@
                     </p>
                 </div>
 
-                <div class="bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 space-y-3">
+                <div class="interactive-card bg-[#1a1c29] p-6 rounded-2xl border border-slate-800 space-y-3">
                     <div class="w-10 h-10 rounded-lg bg-emerald-950 text-emerald-400 flex items-center justify-center font-bold">
                         4
                     </div>
@@ -870,7 +1073,7 @@
                 <p class="text-slate-400 text-sm mt-1">Un projet personnel en cours de développement avec GameMaker et GML.</p>
             </div>
 
-            <div class="bg-[#1a1c29] rounded-3xl border border-slate-800 overflow-hidden">
+            <div class="interactive-card bg-[#1a1c29] rounded-3xl border border-slate-800 overflow-hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-2">
                     <div class="p-6 sm:p-8 space-y-5">
                         <div class="flex flex-wrap gap-2 text-xs font-mono">
@@ -885,10 +1088,39 @@
                             </p>
                         </div>
                     </div>
-                    <div class="min-h-52 sm:min-h-64 bg-gradient-to-br from-cyan-950/70 via-[#171827] to-purple-950/70 flex flex-col items-center justify-center gap-3 border-t lg:border-t-0 lg:border-l border-slate-800">
-                        <i class="fa-regular fa-image text-4xl text-cyan-300/80" aria-hidden="true"></i>
-                        <p class="text-sm font-semibold text-slate-300">Captures de jeu à venir</p>
-                    </div>
+                    <figure class="interactive-card bg-[#0b0c12] border-t lg:border-t-0 lg:border-l border-slate-800">
+                        <button type="button" class="game-gallery-trigger group block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400" onclick="openGameLightbox(0)" aria-label="Agrandir : combat en cours de développement">
+                            <img src="capture%20du%20jeux/fight%20visual.gif" alt="Animation d’un combat dans le jeu" class="w-full aspect-[4/3] object-contain transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" decoding="async">
+                        </button>
+                        <figcaption class="px-4 py-2.5 text-xs text-slate-400">Combat en cours de développement</figcaption>
+                    </figure>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 p-5 sm:p-6 border-t border-slate-800">
+                    <figure class="interactive-card bg-[#12131C] rounded-xl border border-slate-800 overflow-hidden">
+                        <button type="button" class="game-gallery-trigger group block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400" onclick="openGameLightbox(1)" aria-label="Agrandir : déplacement en jeu">
+                            <img src="capture%20du%20jeux/d%C3%A9placement.gif" alt="Animation du déplacement dans le jeu" class="w-full aspect-[4/3] object-contain bg-[#0b0c12] transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" decoding="async">
+                        </button>
+                        <figcaption class="px-4 py-2.5 text-xs text-slate-400">Déplacement en jeu</figcaption>
+                    </figure>
+                    <figure class="interactive-card bg-[#12131C] rounded-xl border border-slate-800 overflow-hidden">
+                        <button type="button" class="game-gallery-trigger group block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400" onclick="openGameLightbox(2)" aria-label="Agrandir : menu de personnage et statistiques">
+                            <img src="capture%20du%20jeux/Capture%20d%E2%80%99%C3%A9cran%202026-11-29%20091027.png" alt="Menu de personnage affichant son niveau, son expérience et ses statistiques" class="w-full aspect-[4/3] object-contain bg-[#0b0c12] transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" decoding="async">
+                        </button>
+                        <figcaption class="px-4 py-2.5 text-xs text-slate-400">Menu de personnage et statistiques</figcaption>
+                    </figure>
+                    <figure class="interactive-card bg-[#12131C] rounded-xl border border-slate-800 overflow-hidden">
+                        <button type="button" class="game-gallery-trigger group block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400" onclick="openGameLightbox(3)" aria-label="Agrandir : animation de la place">
+                            <img src="capture%20du%20jeux/poete%20place%20animation%20.gif" alt="Animation d’une scène sur la place du jeu" class="w-full aspect-[4/3] object-contain bg-[#0b0c12] transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" decoding="async">
+                        </button>
+                        <figcaption class="px-4 py-2.5 text-xs text-slate-400">Animation de la place</figcaption>
+                    </figure>
+                    <figure class="interactive-card bg-[#12131C] rounded-xl border border-slate-800 overflow-hidden">
+                        <button type="button" class="game-gallery-trigger group block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400" onclick="openGameLightbox(4)" aria-label="Agrandir : boutique — dialogue">
+                            <img src="capture%20du%20jeux/Yoru%20neutre%20parole.gif" alt="Dialogue avec Yoru dans la boutique" class="w-full aspect-[4/3] object-contain bg-[#0b0c12] transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" decoding="async">
+                        </button>
+                        <figcaption class="px-4 py-2.5 text-xs text-slate-400">Boutique — dialogue</figcaption>
+                    </figure>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-slate-800 border-t border-slate-800">
@@ -943,7 +1175,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                 <!-- Proof 1: Unity Directory Structure -->
-                <div class="bg-[#1a1c29] rounded-2xl border border-slate-800 p-6 flex flex-col justify-between space-y-4 hover:border-cyan-500/50 transition">
+                <div class="interactive-card bg-[#1a1c29] rounded-2xl border border-slate-800 p-6 flex flex-col justify-between space-y-4 hover:border-cyan-500/50 transition">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-mono bg-cyan-950 text-cyan-400 px-2.5 py-1 rounded border border-cyan-800/50 uppercase">Preuve 1 - Arborescence</span>
@@ -971,7 +1203,7 @@
                 </div>
 
                 <!-- Proof 2: Inspector ScriptableObject Config -->
-                <div class="bg-[#1a1c29] rounded-2xl border border-slate-800 p-6 flex flex-col justify-between space-y-4 hover:border-cyan-500/50 transition">
+                <div class="interactive-card bg-[#1a1c29] rounded-2xl border border-slate-800 p-6 flex flex-col justify-between space-y-4 hover:border-cyan-500/50 transition">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-mono bg-purple-950 text-purple-400 px-2.5 py-1 rounded border border-purple-800/50 uppercase">Preuve 2 - ScriptableObject</span>
@@ -1001,7 +1233,7 @@
                 </div>
 
                 <!-- Proof 3: C# Code Architecture -->
-                <div class="bg-[#1a1c29] rounded-2xl border border-slate-800 p-6 flex flex-col justify-between space-y-4 hover:border-cyan-500/50 transition">
+                <div class="interactive-card bg-[#1a1c29] rounded-2xl border border-slate-800 p-6 flex flex-col justify-between space-y-4 hover:border-cyan-500/50 transition">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-mono bg-amber-950 text-amber-400 px-2.5 py-1 rounded border border-amber-800/50 uppercase">Preuve 3 - Code C#</span>
@@ -1044,7 +1276,7 @@
                 </div>
 
                 <!-- Contact Card -->
-                <div class="p-6 bg-[#12131C] rounded-2xl border border-slate-800 max-w-xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
+                <div class="interactive-card p-6 bg-[#12131C] rounded-2xl border border-slate-800 max-w-xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
                     <div>
                         <h4 class="font-bold text-white text-sm">Janisse Masondahy</h4>
                         <p class="text-xs text-slate-400">Contact rapide et direct</p>
@@ -1099,6 +1331,26 @@
         </div>
     </div>
 
+    <div id="game-lightbox" class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-black/90 backdrop-blur-md p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Galerie des images du jeu" aria-hidden="true" inert>
+        <button id="game-lightbox-close" type="button" onclick="closeGameLightbox()" class="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-3xl leading-none flex items-center justify-center transition" aria-label="Fermer la galerie">
+            &times;
+        </button>
+        <button type="button" onclick="moveGameLightbox(-1)" class="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 z-10 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl flex items-center justify-center transition" aria-label="Image précédente">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <div id="game-lightbox-content" class="game-lightbox-content flex flex-col items-center justify-center w-full h-full max-w-7xl gap-3 sm:gap-4">
+            <img id="game-lightbox-image" src="" alt="" class="max-w-full max-h-[78vh] object-contain select-none" draggable="false">
+            <div id="game-lightbox-details" class="flex items-center justify-between gap-4 w-full max-w-5xl text-sm text-slate-200">
+                <p id="game-lightbox-caption" aria-live="polite"></p>
+                <p id="game-lightbox-count" class="shrink-0 text-xs font-mono text-slate-400" aria-live="polite"></p>
+            </div>
+            <p class="text-xs text-slate-500">Utilise les flèches du clavier pour parcourir les captures · Échap pour fermer</p>
+        </div>
+        <button type="button" onclick="moveGameLightbox(1)" class="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 z-10 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl flex items-center justify-center transition" aria-label="Image suivante">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+    </div>
+
     <!-- JAVASCRIPT CODE -->
     <script>
         // Update year
@@ -1127,8 +1379,22 @@
         // Toggle Mobile Menu
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
+            const button = document.getElementById('mobile-menu-btn');
+            const isExpanded = menu.classList.toggle('hidden') === false;
+            button.setAttribute('aria-expanded', String(isExpanded));
+            button.setAttribute('aria-label', isExpanded ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation');
         }
+
+        document.addEventListener('keydown', function(event) {
+            const menu = document.getElementById('mobile-menu');
+            if (event.key !== 'Escape' || menu.classList.contains('hidden')) return;
+
+            menu.classList.add('hidden');
+            const button = document.getElementById('mobile-menu-btn');
+            button.setAttribute('aria-expanded', 'false');
+            button.setAttribute('aria-label', 'Ouvrir le menu de navigation');
+            button.focus();
+        });
 
         // Switch Architecture Tabs
         function switchArchTab(tabId) {
@@ -1257,6 +1523,148 @@
                 content.classList.remove('is-closing');
             }, 180);
         }
+
+        const gameGalleryImages = Array.from(document.querySelectorAll('#jeu-video .game-gallery-trigger img'));
+        let gameLightboxIndex = 0;
+        let gameLightboxTrigger = null;
+        let gameLightboxAnimationTimer = null;
+        let gameLightboxCloseTimer = null;
+
+        function updateGameLightbox(direction = 0) {
+            const sourceImage = gameGalleryImages[gameLightboxIndex];
+            const figure = sourceImage.closest('figure');
+            const lightboxImage = document.getElementById('game-lightbox-image');
+            const details = document.getElementById('game-lightbox-details');
+            lightboxImage.classList.remove('is-next', 'is-previous');
+            details.classList.remove('is-next', 'is-previous');
+            lightboxImage.src = sourceImage.currentSrc || sourceImage.src;
+            lightboxImage.alt = sourceImage.alt;
+            document.getElementById('game-lightbox-caption').textContent = figure.querySelector('figcaption').textContent;
+            document.getElementById('game-lightbox-count').textContent = `${gameLightboxIndex + 1} / ${gameGalleryImages.length}`;
+
+            if (direction !== 0 && !reduceMotion) {
+                void lightboxImage.offsetWidth;
+                const transitionClass = direction > 0 ? 'is-next' : 'is-previous';
+                lightboxImage.classList.add(transitionClass);
+                details.classList.add(transitionClass);
+            }
+        }
+
+        function openGameLightbox(index) {
+            if (!Number.isInteger(index) || index < 0 || index >= gameGalleryImages.length) {
+                console.error('Index d’image invalide pour la galerie du jeu.');
+                return;
+            }
+
+            if (gameLightboxAnimationTimer !== null) {
+                window.clearTimeout(gameLightboxAnimationTimer);
+                gameLightboxAnimationTimer = null;
+            }
+            if (gameLightboxCloseTimer !== null) {
+                window.clearTimeout(gameLightboxCloseTimer);
+                gameLightboxCloseTimer = null;
+            }
+
+            gameLightboxIndex = index;
+            gameLightboxTrigger = document.activeElement;
+            updateGameLightbox();
+
+            const lightbox = document.getElementById('game-lightbox');
+            const content = document.getElementById('game-lightbox-content');
+            lightbox.classList.remove('hidden', 'is-closing', 'is-opening');
+            content.classList.remove('is-closing', 'is-opening');
+            lightbox.removeAttribute('inert');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('overflow-hidden');
+
+            if (!reduceMotion) {
+                void lightbox.offsetWidth;
+                lightbox.classList.add('is-opening');
+                content.classList.add('is-opening');
+                gameLightboxAnimationTimer = window.setTimeout(() => {
+                    lightbox.classList.remove('is-opening');
+                    content.classList.remove('is-opening');
+                    gameLightboxAnimationTimer = null;
+                }, 300);
+            }
+
+            document.getElementById('game-lightbox-close').focus();
+        }
+
+        function moveGameLightbox(direction) {
+            gameLightboxIndex = (gameLightboxIndex + direction + gameGalleryImages.length) % gameGalleryImages.length;
+            updateGameLightbox(direction);
+        }
+
+        function finishGameLightboxClose() {
+            const lightbox = document.getElementById('game-lightbox');
+            const content = document.getElementById('game-lightbox-content');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('is-closing', 'is-opening');
+            content.classList.remove('is-closing', 'is-opening');
+            document.body.classList.remove('overflow-hidden');
+            document.getElementById('game-lightbox-image').removeAttribute('src');
+        }
+
+        function closeGameLightbox() {
+            const lightbox = document.getElementById('game-lightbox');
+            if (lightbox.classList.contains('hidden') || lightbox.classList.contains('is-closing')) return;
+            const content = document.getElementById('game-lightbox-content');
+            if (gameLightboxAnimationTimer !== null) {
+                window.clearTimeout(gameLightboxAnimationTimer);
+                gameLightboxAnimationTimer = null;
+            }
+            lightbox.classList.remove('is-opening');
+            content.classList.remove('is-opening');
+            if (gameLightboxTrigger && typeof gameLightboxTrigger.focus === 'function') {
+                gameLightboxTrigger.focus();
+            }
+            lightbox.setAttribute('inert', '');
+            lightbox.setAttribute('aria-hidden', 'true');
+
+            if (reduceMotion) {
+                finishGameLightboxClose();
+                return;
+            }
+
+            lightbox.classList.add('is-closing');
+            content.classList.add('is-closing');
+            gameLightboxCloseTimer = window.setTimeout(() => {
+                gameLightboxCloseTimer = null;
+                finishGameLightboxClose();
+            }, 240);
+        }
+
+        document.getElementById('game-lightbox').addEventListener('click', function(event) {
+            if (event.target === this) closeGameLightbox();
+        });
+
+        document.addEventListener('keydown', function(event) {
+            const lightbox = document.getElementById('game-lightbox');
+            if (lightbox.classList.contains('hidden') || lightbox.classList.contains('is-closing')) return;
+
+            if (event.key === 'Escape') {
+                closeGameLightbox();
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                moveGameLightbox(-1);
+            } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                moveGameLightbox(1);
+            } else if (event.key === 'Tab') {
+                const controls = Array.from(lightbox.querySelectorAll('button'));
+                const firstControl = controls[0];
+                const lastControl = controls[controls.length - 1];
+
+                if (event.shiftKey && document.activeElement === firstControl) {
+                    event.preventDefault();
+                    lastControl.focus();
+                } else if (!event.shiftKey && document.activeElement === lastControl) {
+                    event.preventDefault();
+                    firstControl.focus();
+                }
+            }
+        });
 
         // Close modal on backdrop click
         document.getElementById('proof-modal').addEventListener('click', function(e) {
